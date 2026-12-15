@@ -6,12 +6,12 @@ import {
 import { Picture } from 'astro:assets'
 import {
   selectPublishedAndTranslations,
+  getOgImagePath,
   getPostPath,
   getTagPath,
   getTagColor,
   readingTime
 } from '~/utils'
-import { getSocialImage } from '~/social-image'
 import Layout from '~/layouts/Layout.astro'
 import Container from '~/components/Container.astro'
 import FormattedDate from '~/components/FormattedDate.astro'
@@ -77,8 +77,7 @@ const languages = ['en', ...original.data.translations ?? []].map(language => ({
   path: getPostPath(language === 'en' ? original.id : `${original.id}-${language}`)
 }))
 const translations = languages.filter(language => language.lang !== lang)
-const coverAlt = `Cover image for ${title}`
-const socialImage = await getSocialImage(cover)
+const ogImage = getOgImagePath(post.id)
 ---
 
 <Layout
@@ -86,8 +85,8 @@ const socialImage = await getSocialImage(cover)
   title={title}
   description={description}
   type='article'
-  image={cover}
-  imageAlt={cover && coverAlt}
+  image={ogImage}
+  imageAlt={title}
   canonical={canonical ? new URL(getPostPath(canonical), Astro.site) : undefined}
 >
   <Fragment slot='head'>
@@ -123,7 +122,7 @@ const socialImage = await getSocialImage(cover)
         mainEntityOfPage: Astro.url,
         headline: title,
         description,
-        image: new URL(socialImage.src, Astro.site),
+        image: new URL(ogImage, Astro.site),
         datePublished: date,
         inLanguage: lang,
         keywords: tags
@@ -134,7 +133,7 @@ const socialImage = await getSocialImage(cover)
     {cover && (
       <Picture
         src={cover}
-        alt={coverAlt}
+        alt={`Cover image for ${title}`}
         formats={['avif', 'webp', 'jpg']}
         widths={[400, 616, 800, 1232]}
         sizes='(min-width: 640px) 616px, calc(100vw - 24px)'

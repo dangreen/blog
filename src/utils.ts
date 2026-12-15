@@ -14,6 +14,10 @@ export function getPostPath(id: string) {
   return `/post/${id}/`
 }
 
+export function getOgImagePath(id = 'index') {
+  return `/og/${id}.jpg`
+}
+
 export function getTagPath(tag: string) {
   return `/tags/${tag}/`
 }
@@ -37,9 +41,23 @@ export function getTagColor(tag: string) {
   const color = Palette.at(index)!
 
   return {
-    light: `background-color: ${color.light.bg}; color: ${color.light.text};`,
-    dark: `background-color: ${color.dark.bg}; color: ${color.dark.text};`
+    light: {
+      backgroundColor: color.light.bg,
+      color: color.light.text
+    },
+    dark: {
+      backgroundColor: color.dark.bg,
+      color: color.dark.text
+    }
   }
+}
+
+export function formatDate(date: Date) {
+  return date.toLocaleDateString('en-US', {
+    month: 'long',
+    day: '2-digit',
+    year: 'numeric'
+  })
 }
 
 export function readingTime(html: string) {
