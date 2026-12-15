@@ -10,6 +10,14 @@ export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs))
 }
 
+export function getPostPath(id: string) {
+  return `/post/${id}/`
+}
+
+export function getTagPath(tag: string) {
+  return `/tags/${tag}/`
+}
+
 function stringToHash(string: string) {
   let hash = 0
 

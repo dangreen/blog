@@ -1,7 +1,10 @@
 import type { APIContext } from 'astro'
 import rss from '@astrojs/rss'
 import { getCollection } from 'astro:content'
-import { selectPublished } from '~/utils'
+import {
+  selectPublished,
+  getPostPath
+} from '~/utils'
 import { Site } from '~/constants'
 
 export async function GET(context: APIContext) {
@@ -15,7 +18,7 @@ export async function GET(context: APIContext) {
       title: item.data.title,
       description: item.data.description,
       pubDate: item.data.date,
-      link: `/${item.collection.replace(/s$/, '')}/${item.id}/`
+      link: getPostPath(item.id)
     }))
   })
 }

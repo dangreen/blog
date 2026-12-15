@@ -3,6 +3,7 @@ import { getCollection } from 'astro:content'
 import {
   selectPublished,
   selectTags,
+  getTagPath,
   getTagColor
 } from '~/utils'
 import Layout from '~/layouts/Layout.astro'
@@ -15,6 +16,7 @@ const tags = selectTags(posts)
 <Layout
   title='Tags'
   description='List of tags used.'
+  noindex
 >
   <Container>
     <div class='space-y-7'>
@@ -26,7 +28,7 @@ const tags = selectTags(posts)
             const count = posts.filter(post => post.data.tags?.includes(tag)).length
 
             return (
-              <a href={`/tags/${tag}`}>
+              <a href={getTagPath(tag)}>
                 <span
                   class='rounded-full px-4 py-2 text-sm font-medium dark:hidden'
                   style={colors.light}

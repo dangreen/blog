@@ -1,6 +1,6 @@
 ---
 title: How to build tree-shakeable JavaScript libraries
-description: Learn to write tree-shakeable code and design tree-shakeable libraries.
+description: What tree-shaking is, why some unused code stays in the bundle, and how to write pure code and design JavaScript libraries that bundlers can tree-shake.
 date: 2022-09-14
 cover: ./cover.png
 tags:

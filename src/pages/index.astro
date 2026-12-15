@@ -1,15 +1,40 @@
 ---
 import { getCollection } from 'astro:content'
+import {
+  Author,
+  Site
+} from '~/constants'
 import { selectPublished } from '~/utils'
 import Layout from '~/layouts/Layout.astro'
 import Container from '~/components/Container.astro'
 import PostCard from '~/components/PostCard.astro'
+import StructuredData from '~/components/StructuredData.astro'
 
+const title = `${Site.Name}: JavaScript, frontend tooling and open source`
 const posts = await selectPublished(getCollection('posts'))
 ---
 
-<Layout>
+<Layout
+  title={title}
+  description={Site.Description}
+>
+  <StructuredData
+    slot='head'
+    data={{
+      '@type': 'WebSite',
+      name: Site.Name,
+      alternateName: 'dangreen.blog',
+      url: Astro.url,
+      description: Site.Description,
+      author: {
+        '@type': 'Person',
+        ...Author,
+        url: Astro.url
+      }
+    }}
+  />
   <Container>
+    <h1 class='sr-only'>{title}</h1>
     <aside>
       <div class='space-y-10'>
         <div class='space-y-4'>
