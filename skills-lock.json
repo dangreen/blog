@@ -1,0 +1,61 @@
+{
+  "skills": {
+    "browserstack-mcp": {
+      "commit": "bbd8966aa5a7fb6029dd8c721cad8c699160aa77",
+      "computedHash": "30588298b80745aaad443633684a25162a044db02045c00b162ff5b38d13d733",
+      "skillPath": "skills/browserstack-mcp/SKILL.md",
+      "source": "TrigenSoftware/scripts",
+      "sourceType": "github"
+    },
+    "chrome-mcp": {
+      "commit": "bbd8966aa5a7fb6029dd8c721cad8c699160aa77",
+      "computedHash": "4bc291d04a8ce596a7c42994b320006686113079bf4daea4c01d7469bbd539ef",
+      "skillPath": "skills/chrome-mcp/SKILL.md",
+      "source": "TrigenSoftware/scripts",
+      "sourceType": "github"
+    },
+    "code-design": {
+      "commit": "bbd8966aa5a7fb6029dd8c721cad8c699160aa77",
+      "computedHash": "c446b86f2c11853197ec87b31b801c4f4c3e09151c79ceec324651a4397b2797",
+      "skillPath": "skills/code-design/SKILL.md",
+      "source": "TrigenSoftware/scripts",
+      "sourceType": "github"
+    },
+    "conventional-commit-message": {
+      "commit": "ee5e3a7c1bb5932c70b545912472c679737691bd",
+      "computedHash": "ca7c5705c61159b955cd3022f035c839bdded58e06b8641dd875df34e3919a44",
+      "skillPath": "skills/conventional-commit-message/SKILL.md",
+      "source": "conventional-changelog/conventional-changelog",
+      "sourceType": "github"
+    },
+    "eslint-to-oxlint": {
+      "commit": "bbd8966aa5a7fb6029dd8c721cad8c699160aa77",
+      "computedHash": "e1021e2867229633e38aab07d7143429026de9101b339bad8d860dfab037b1a6",
+      "skillPath": "skills/eslint-to-oxlint/SKILL.md",
+      "source": "TrigenSoftware/scripts",
+      "sourceType": "github"
+    },
+    "item-by-item": {
+      "commit": "bbd8966aa5a7fb6029dd8c721cad8c699160aa77",
+      "computedHash": "253d748d76016b26442216a1330518d01c53559d128e7272e36686f824b04918",
+      "skillPath": "skills/item-by-item/SKILL.md",
+      "source": "TrigenSoftware/scripts",
+      "sourceType": "github"
+    },
+    "seo-audit": {
+      "commit": "913b9028f33948979784d5fe012f604d42eb9b7c",
+      "computedHash": "387228e77445bde085ab9ed4041283af5209c412ad7e594f6b49cef4084d68ea",
+      "skillPath": "skills/seo-audit/SKILL.md",
+      "source": "coreyhaines31/marketingskills",
+      "sourceType": "github"
+    },
+    "work-efficiency": {
+      "commit": "bbd8966aa5a7fb6029dd8c721cad8c699160aa77",
+      "computedHash": "68c3c99c9627484bb9a54bf47f806acda98ea800bc35d9c23ec80f3f18ee0640",
+      "skillPath": "skills/work-efficiency/SKILL.md",
+      "source": "TrigenSoftware/scripts",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}
