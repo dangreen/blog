@@ -1,7 +1,7 @@
 const { classList } = document.documentElement
 
 export function resolveThemeValue(themeValue: string | undefined) {
-  // eslint-disable-next-line @typescript-eslint/switch-exhaustiveness-check
+  // oxlint-disable-next-line typescript/switch-exhaustiveness-check
   switch (themeValue) {
     case 'light':
     case 'dark':

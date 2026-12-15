@@ -6,7 +6,7 @@ const EMOJIS = ['💚', '🍀', '🌲', '☘️', '🌿', '🥑', '🌱', '🌳'
 
 function getRandomEmoji() {
   const now = new Date()
-  let emoji = ''
+  let emoji: string
 
   if (
     (now.getMonth() === DECEMBER && now.getDate() >= WEEK_BEFORE_NEW_YEAR_START)

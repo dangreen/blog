@@ -28,23 +28,26 @@ const ogImage = image && await getImage({
 ---
 
 <script is:inline>
-  const __classList = document.documentElement.classList
-  const __theme = localStorage.getItem('theme')
-
-  if (__theme === 'dark' || __theme !== 'light' && window.matchMedia('(prefers-color-scheme: dark)').matches) {
-    __classList.add('dark')
-  }
-
-  function onScroll() {
-    if (window.scrollY > 0) {
-      __classList.add('scrolled')
-    } else {
-      __classList.remove('scrolled')
+  (() => {
+    const { classList } = document.documentElement
+    const theme = localStorage.getItem('theme')
+    const onScroll = () => {
+      if (window.scrollY > 0) {
+        classList.add('scrolled')
+      } else {
+        classList.remove('scrolled')
+      }
     }
-  }
 
-  onScroll()
-  document.addEventListener('scroll', onScroll, { passive: true })
+    if (theme === 'dark' || theme !== 'light' && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+      classList.add('dark')
+    }
+
+    onScroll()
+    document.addEventListener('scroll', onScroll, {
+      passive: true
+    })
+  })()
 </script>
 
 <meta charset='utf-8'/>
