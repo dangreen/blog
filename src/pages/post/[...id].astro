@@ -136,7 +136,7 @@ const {
         : null}
     </div>
     {headings.length > 0 && <TableOfContents headings={headings}/>}
-    <article>
+    <article data-pagefind-body>
       <Content/>
     </article>
     {Boolean(prevPost || nextPost) && (

@@ -7,6 +7,8 @@ import expressiveCode from 'astro-expressive-code'
 
 export default defineConfig({
   site: 'https://dangreen.blog',
+  // Lossless: the default, 'jsx', drops the space at a line break between two tags or a word and a link
+  compressHTML: true,
   integrations: [
     expressiveCode({
       useDarkModeMediaQuery: false,
