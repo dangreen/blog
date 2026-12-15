@@ -35,13 +35,12 @@ import { Site } from '~/constants'
     themeValue: string,
     button?: HTMLElement | null
   ) {
-    button ??= document.querySelector(`button[data-value='${themeValue}']`) as HTMLElement | null
-
+    const activeButton = button ?? document.querySelector<HTMLElement>(`button[data-value='${themeValue}']`)
     const theme = resolveThemeValue(themeValue)
 
     localStorage.setItem('theme', themeValue)
     toggleTheme(theme === 'dark')
-    setActiveButton(button)
+    setActiveButton(activeButton)
   }
 
   function onClick(event: MouseEvent) {
@@ -66,7 +65,7 @@ import { Site } from '~/constants'
   onPageLoad()
   window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (event) => {
     if (localStorage.theme === 'system') {
-      toggleTheme(event.matches);
+      toggleTheme(event.matches)
     }
   })
 </script>
