@@ -8,7 +8,7 @@ tags:
   - css
 ---
 
-I recently published an [article](/post/masonry-grid-a-14-kb-library-that-actually-works) about Masonry Grid, and here I am again with another post. What happened?
+I recently published an [article](/post/masonry-grid-a-14-kb-library-that-actually-works/) about Masonry Grid, and here I am again with another post. What happened?
 
 Well, something interesting popped up in the Reddit comments.
 

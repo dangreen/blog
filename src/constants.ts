@@ -21,8 +21,15 @@ function getRandomEmoji() {
 }
 
 export const Site = {
+  Name: 'dangreen\'s blog',
   Title: `dangreen's blog ${/* @__PURE__ */ getRandomEmoji()}`,
   Description: 'A blog about web development and programming.'
+}
+
+export const Author = {
+  Name: 'Dan Onoshko',
+  Nickname: 'dangreen',
+  Profiles: ['https://github.com/dangreen', 'https://x.com/dangreen58']
 }
 
 export const Giscus = {

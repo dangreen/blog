@@ -110,7 +110,7 @@ Let’s check how `babel-loader` configuration affects the bundle size and bundl
 
 You can see that the total bundling time for modern browsers and all browsers with `babel-loader` is 8.7 s. Please also note that the basic, non-transpiled bundle won’t work with legacy browsers because of `p-limit`.
 
-(By the way, I also have a [blog post](/post/speed-up-with-browserslist) that explains in detail how to build several bundles for different browsers.)
+(By the way, I also have a [blog post](/post/speed-up-with-browserslist/) that explains in detail how to build several bundles for different browsers.)
 
 Okay, but what if you don’t want to tinker with configs and specify files and packages to be transpiled manually? Actually, there’s a readily available tool for that!
 

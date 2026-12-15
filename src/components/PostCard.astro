@@ -1,6 +1,9 @@
 ---
 import type { CollectionEntry } from 'astro:content'
-import { getTagColor } from '~/utils'
+import {
+  getPostPath,
+  getTagColor
+} from '~/utils'
 import FormattedDate from './FormattedDate.astro'
 
 interface Props {
@@ -11,7 +14,7 @@ const { entry } = Astro.props
 ---
 
 <a
-  href={`/${entry.collection.replace(/s$/, '')}/${entry.id}`}
+  href={getPostPath(entry.id)}
   class='group relative block overflow-hidden rounded-lg border border-black/15 p-6 transition-colors duration-300 hover:bg-black/5 dark:border-white/20 dark:hover:bg-white/5'
 >
   <div class='mb-2 flex items-center gap-2 text-sm text-black/60 dark:text-white/60'>

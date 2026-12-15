@@ -1,15 +1,31 @@
 ---
 import { getCollection } from 'astro:content'
+import { Site } from '~/constants'
 import { selectPublished } from '~/utils'
 import Layout from '~/layouts/Layout.astro'
 import Container from '~/components/Container.astro'
 import PostCard from '~/components/PostCard.astro'
+import StructuredData from '~/components/StructuredData.astro'
 
 const posts = await selectPublished(getCollection('posts'))
 ---
 
-<Layout>
+<Layout
+  title={Site.Name}
+  description={Site.Description}
+>
+  <StructuredData
+    slot='head'
+    data={{
+      '@type': 'WebSite',
+      name: Site.Name,
+      alternateName: 'dangreen.blog',
+      url: Astro.url,
+      description: Site.Description
+    }}
+  />
   <Container>
+    <h1 class='sr-only'>{Site.Name}</h1>
     <aside>
       <div class='space-y-10'>
         <div class='space-y-4'>

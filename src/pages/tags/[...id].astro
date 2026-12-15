@@ -29,6 +29,7 @@ const { posts } = Astro.props
 <Layout
   title={`Tag: ${id}`}
   description={`Posts with the tag: ${id}`}
+  noindex
 >
   <Container>
     <div class='space-y-7'>
@@ -37,7 +38,7 @@ const { posts } = Astro.props
           Posts tagged with "{id}"
         </h1>
         <a
-          href='/tags'
+          href='/tags/'
           class='hover:text-black/90 dark:hover:text-white/90 transition-colors underline'
         >
           See all tags

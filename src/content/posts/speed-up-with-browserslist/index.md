@@ -1,6 +1,6 @@
 ---
 title: Speed up with Browserslist
-description: How to make your website faster using Browserslist.
+description: 'How to make your website faster with Browserslist: narrow the list of browsers, load modern scripts in modern browsers and transpile your dependencies.'
 date: 2020-05-07
 cover: ./cover.jpg
 tags:
