@@ -26,8 +26,10 @@ export default defineConfig({
       }
     }),
     sitemap({
-      // Tag pages only repeat the cards of the home page, so they are out of search
+      // Tag pages only repeat the cards of the home page, so they are out of search.
+      // The first edition of the guide has the second one as its canonical page.
       filter: page => !page.includes('/tags/')
+        && !page.endsWith('/how-to-setup-conventional-commits-in-javascript-project/')
     }),
     mdx(),
     pagefind({

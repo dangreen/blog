@@ -6,7 +6,10 @@ tags:
   - git
   - automation
   - changelog
+canonical: how-to-setup-conventional-commits-in-javascript-project-2026-edition
 ---
+
+*There is a newer version of this guide: [2026 edition](/post/how-to-setup-conventional-commits-in-javascript-project-2026-edition/).*
 
 [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/) is a specification for adding human and machine readable meaning to commit messages. It provides an easy set of rules for creating an explicit commit history, which makes it easier to write automated tools on top of.
 

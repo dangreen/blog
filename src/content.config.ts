@@ -15,7 +15,9 @@ const posts = defineCollection({
     tags: z.array(z.string()).optional(),
     cover: image().optional(),
     translations: z.array(z.string()).optional(),
-    translation: z.string().optional()
+    translation: z.string().optional(),
+    // Id of the post that search engines should show instead of this one
+    canonical: z.string().optional()
   })
 })
 

@@ -10,6 +10,7 @@ interface Props {
   type?: 'website' | 'article' | undefined
   image?: ImageMetadata | undefined
   imageAlt?: string | undefined
+  canonical?: URL | undefined
   noindex?: boolean | undefined
 }
 
@@ -19,6 +20,7 @@ const {
   type = 'website',
   image,
   imageAlt = Site.Name,
+  canonical = Astro.url,
   noindex = false
 } = Astro.props
 const ogImage = await getSocialImage(image)
@@ -80,7 +82,7 @@ const ogImageUrl = new URL(ogImage.src, Astro.url)
   : (
     <link
       rel='canonical'
-      href={Astro.url}
+      href={canonical}
     />
   )}
 <link
