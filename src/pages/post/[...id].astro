@@ -4,7 +4,6 @@ import {
   render
 } from 'astro:content'
 import { Picture } from 'astro:assets'
-import { Author } from '~/constants'
 import {
   selectPublishedAndTranslations,
   getPostPath,
@@ -125,12 +124,7 @@ const socialImage = await getSocialImage(cover)
         image: new URL(socialImage.src, Astro.site),
         datePublished: date,
         inLanguage: lang,
-        keywords: tags,
-        author: {
-          '@type': 'Person',
-          ...Author,
-          url: Astro.site
-        }
+        keywords: tags
       }}
     />
   </Fragment>

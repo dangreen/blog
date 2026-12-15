@@ -27,9 +27,9 @@ export const Site = {
 }
 
 export const Author = {
-  name: 'Dan Onoshko',
-  alternateName: 'dangreen',
-  sameAs: ['https://github.com/dangreen', 'https://x.com/dangreen58']
+  Name: 'Dan Onoshko',
+  Nickname: 'dangreen',
+  Profiles: ['https://github.com/dangreen', 'https://x.com/dangreen58']
 }
 
 export const Giscus = {

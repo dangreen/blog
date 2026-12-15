@@ -1,9 +1,6 @@
 ---
 import { getCollection } from 'astro:content'
-import {
-  Author,
-  Site
-} from '~/constants'
+import { Site } from '~/constants'
 import { selectPublished } from '~/utils'
 import Layout from '~/layouts/Layout.astro'
 import Container from '~/components/Container.astro'
@@ -24,12 +21,7 @@ const posts = await selectPublished(getCollection('posts'))
       name: Site.Name,
       alternateName: 'dangreen.blog',
       url: Astro.url,
-      description: Site.Description,
-      author: {
-        '@type': 'Person',
-        ...Author,
-        url: Astro.url
-      }
+      description: Site.Description
     }}
   />
   <Container>

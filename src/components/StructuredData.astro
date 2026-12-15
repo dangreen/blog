@@ -1,4 +1,6 @@
 ---
+import { Author } from '~/constants'
+
 interface Props {
   data: Record<string, unknown>
 }
@@ -7,7 +9,14 @@ const { data } = Astro.props
 // A `<` in a string could close the script
 const json = JSON.stringify({
   '@context': 'https://schema.org',
-  ...data
+  ...data,
+  author: {
+    '@type': 'Person',
+    name: Author.Name,
+    alternateName: Author.Nickname,
+    sameAs: Author.Profiles,
+    url: Astro.site
+  }
 }).replace(/</g, '\\u003c')
 ---
 
