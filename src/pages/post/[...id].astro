@@ -69,6 +69,7 @@ const {
   date,
   tags,
   cover,
+  canonical,
   translation: lang = 'en'
 } = post.data
 const languages = ['en', ...original.data.translations ?? []].map(language => ({
@@ -87,6 +88,7 @@ const socialImage = await getSocialImage(cover)
   type='article'
   image={cover}
   imageAlt={cover && coverAlt}
+  canonical={canonical ? new URL(getPostPath(canonical), Astro.site) : undefined}
 >
   <Fragment slot='head'>
     <meta
