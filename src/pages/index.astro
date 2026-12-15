@@ -10,12 +10,11 @@ import Container from '~/components/Container.astro'
 import PostCard from '~/components/PostCard.astro'
 import StructuredData from '~/components/StructuredData.astro'
 
-const title = `${Site.Name}: JavaScript, frontend tooling and open source`
 const posts = await selectPublished(getCollection('posts'))
 ---
 
 <Layout
-  title={title}
+  title={Site.Name}
   description={Site.Description}
 >
   <StructuredData
@@ -34,7 +33,7 @@ const posts = await selectPublished(getCollection('posts'))
     }}
   />
   <Container>
-    <h1 class='sr-only'>{title}</h1>
+    <h1 class='sr-only'>{Site.Name}</h1>
     <aside>
       <div class='space-y-10'>
         <div class='space-y-4'>
